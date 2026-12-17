@@ -33,6 +33,15 @@ MetalLB, or firewall rules — just the steps below. (reminder to my future self
    curl -I -H "Host: myapp.dnaserver.com" http://10.0.0.70
    ```
 
+
+---
+
+## *DISCLAIMER!!!!!!!!! The below is outdated (no tls). Follow the guide from /services/TLS to deploy new apps*
+
+
+
+
+
 2. **Add a server block to `nginx.conf`** (this folder), same pattern as
    existing ones — just change `server_name` and (if you want TLS) the cert
    paths:

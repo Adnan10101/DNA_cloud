@@ -194,38 +194,9 @@ sudo iptables -A FORWARD -i eno1 -o wg0 -m state --state RELATED,ESTABLISHED -j 
 > `iptables-persistent` (or equivalent) so they survive a reboot.
 
 ### 6. Linode nginx reverse proxy 
-*NOTE: NOW THAT TSL IS ENABLED, FOLLOW THE TLS GUIDE TO CONFIGURE NGINX*
+*NOTE: FOLLOW THE /TLS guide for this*
 
-Terminates the public hostname and forwards to the ingress IP over the
-WireGuard tunnel.
 
-`/etc/nginx/sites-available/grafana`:
-
-```nginx
-server {
-    listen 80;
-    server_name grafana.dnaserver.com;
-
-    location / {
-        proxy_pass http://10.0.0.70;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-}
-```
-
-Enable and reload:
-```bash
-sudo ln -s /etc/nginx/sites-available/grafana /etc/nginx/sites-enabled/
-sudo rm -f /etc/nginx/sites-enabled/default   # avoid default site catching requests first
-sudo nginx -t
-sudo systemctl reload nginx
-```
-
-> TLS (Let's Encrypt via certbot, DNS-01 challenge against Cloudflare) is
-> the next step to add here — currently only plain HTTP is configured.
 
 ### 7. Cloudflare DNS
 
