@@ -221,6 +221,22 @@ Apps needing internal-only access use ingressClassName: nginx-internal instead o
 
 #### UPDATED NOTE: THE CLUSTER HAS INTERNAL DNS, REFER TO dnaserver-DNS TO SET IT UP THERE
 
+### 8. Excluding/Including Nodes in MetalLB LoadBalancer Traffic
+
+To temporarily exclude a node from participating in external LoadBalancer traffic (including MetalLB L2 advertisements), apply the following label:
+
+```bash
+kc label node dnahomelab1 node.kubernetes.io/exclude-from-external-load-balancers=""
+```
+
+To allow the node to participate in external LoadBalancer traffic again, remove the label:
+
+```bash
+kc label node dnahomelab1 node.kubernetes.io/exclude-from-external-load-balancers-
+```
+
+**Note:** This label influences node eligibility for external LoadBalancer traffic. With MetalLB in L2 mode, it can prevent the node from being selected to advertise LoadBalancer IPs.
+
 ## Adding a new app later (checklist)
 
 For any new **HTTP-based** app:
