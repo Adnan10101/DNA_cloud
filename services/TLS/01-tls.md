@@ -1,8 +1,7 @@
 # TLS Setup for dna-server.com Homelab
 
-This README documents how HTTPS/TLS is configured for the homelab, how to add
-new subdomains/services, and how to sanity-check that traffic is actually
-encrypted using Wireshark.
+### *This README documents how HTTPS/TLS is configured for the homelab, how to add new subdomains/services, and how to sanity-check that traffic is actually encrypted using Wireshark.*
+### *Note: This guide is strictly for public apps only that doesnt require auth. Apps that require auth with Authentik should follow the 02-auth.md guide*
 
 ## Architecture (claude can come up with wacko diagrams huh)
 
